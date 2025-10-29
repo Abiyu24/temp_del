@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_temperature_log_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header: Company Logo/Info (adapt to your company) -->
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <h2>Delta Instruments Technology PLC</h2>
+                            <h3>Temperature Log Register</h3>
+                        </div>
+
+                        <!-- Top Fields -->
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="font-weight: bold; padding-left: 20px;">Document No:</td>
+                                <td>
+                                    <span t-field="o.document_no"/>
+                                </td>
+                                <td style="padding-left: 20px;">Week Fro:</td>
+                                <td>
+                                    <span t-field="o.week_from"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; padding-left: 20px;">Effective Date:</td>
+                                <td>
+                                    <span t-field="o.effective_date"/>
+                                </td>
+
+                                <td style="padding-left: 20px;">Week To:</td>
+                                <td>
+                                    <span t-field="o.week_to"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;padding-left: 20px;">Issue No:</td>
+                                <td>
+                                    <span t-field="o.issue_no"/>
+                                </td>
+                                <td style="font-weight: bold; padding-left: 20px;">Reference:
+                                    <span t-field="o.TL_reference"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!--div style="margin-bottom: 30px;">
+                            <h4 style="background-color: #f8f9fa; padding: 8px; border-left: 4px solid #007bff;">
+                                  Reading
+                            </h4-->
+
+                        <!-- Checklist Table -->
+                        <table class="table table-bordered" style="width: 100%; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th>Refrigerator No.</th>
+                                    <th>Day Of Week</th>
+                                    <th>MR</th>
+                                    <th>AF</th>
+                                    <th>Time</th>
+                                    <th>Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.temperature_log_line_ids" t-as="line">
+                                    <tr>
+                                        <!--td>
+                                            <span t-field="line.refrigerator_no " t-options="{'widget': 'selection'}"/>
+                                        </td-->
+                                        <td>
+                                            <span t-field="line.refrigerator_no" t-options="{'widget': 'selection'}"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.day_of_week"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.morning_reading"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.afternoon_reading"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.remark or ''"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!--div style="margin-bottom: 30px;">
+                        <h4 style="background-color: #f8f9fa; padding: 8px; border-left: 4px solid #007bff;">
+                             Tuesday Reading
+                        </h4>
+
+
+                        <table class="table table-bordered" style="width: 100%; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th>Refrigerator No.</th>
+                                    <th>Day Of Week</th>
+                                    <th>MR</th>
+                                    <th>AF</th>
+                                    <th>Time</th>
+                                    <th>Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.temperature_log_line_ids" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="line.refrigerator_no"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.day_of_week"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.morning_reading"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.afternoon_reading"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.remark or ''"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="background-color: #f8f9fa; padding: 8px; border-left: 4px solid #007bff;">
+                             Wednesday Reading
+                        </h4>
+
+
+                        <table class="table table-bordered" style="width: 100%; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th>Refrigerator No.</th>
+                                    <th>Day Of Week</th>
+                                    <th>MR</th>
+                                    <th>AF</th>
+                                    <th>Time</th>
+                                    <th>Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.temperature_log_line_ids" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="line.refrigerator_no"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.day_of_week"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.morning_reading"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.afternoon_reading"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.remark or ''"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="background-color: #f8f9fa; padding: 8px; border-left: 4px solid #007bff;">
+                             Thursday Reading
+                        </h4>
+
+
+                        <table class="table table-bordered" style="width: 100%; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th>Refrigerator No.</th>
+                                    <th>Day Of Week</th>
+                                    <th>MR</th>
+                                    <th>AF</th>
+                                    <th>Time</th>
+                                    <th>Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.temperature_log_line_ids" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="line.refrigerator_no"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.day_of_week"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.morning_reading"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.afternoon_reading"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.remark or ''"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="background-color: #f8f9fa; padding: 8px; border-left: 4px solid #007bff;">
+                             Friday Reading
+                        </h4>
+
+
+                        <table class="table table-bordered" style="width: 100%; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th>Refrigerator No.</th>
+                                    <th>Day Of Week</th>
+                                    <th>MR</th>
+                                    <th>AF</th>
+                                    <th>Time</th>
+                                    <th>Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.temperature_log_line_ids" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="line.refrigerator_no"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.day_of_week"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.morning_reading"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.afternoon_reading"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.remark or ''"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="background-color: #f8f9fa; padding: 8px; border-left: 4px solid #007bff;">
+                             Saturday Reading
+                        </h4>
+
+
+                        <table class="table table-bordered" style="width: 100%; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th>Refrigerator No.</th>
+                                    <th>Day Of Week</th>
+                                    <th>MR</th>
+                                    <th>AF</th>
+                                    <th>Time</th>
+                                    <th>Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.temperature_log_line_ids" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="line.refrigerator_no"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.day_of_week"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.morning_reading"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.afternoon_reading"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.remark or ''"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div-->
+
+
+                    <!-- Footer Sign-offs -->
+                    <!--div style="margin-top: 30px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 50%; padding-left: 20px;">Checked by:
+                                    <span t-field="o.submitted_by.name"/>
+                                </td>
+                                <td style="width: 50%;padding-left: 20px; text-align: right;">Approved by:
+                                    <span t-field="o.approved_by.name"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div-->
+                    <!--/div-->
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+    <record id="action_report_temperature_log" model="ir.actions.report">
+        <field name="name">Temperature Log Register</field>
+        <field name="model">temperature.log</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">temperature_log.report_temperature_log_template</field>
+        <!--field name="report_file">proforma_checklist_report.report_proforma_checklist</field-->
+        <field name="print_report_name">'Temperature Log - %s' % (object.TL_reference)</field>
+        <field name="binding_model_id" ref="model_temperature_log"/>
+        <field name="binding_type">report</field>
+    </record>
+    <!--record id="action_report_import_checklist" model="ir.actions.report">
+        <field name="name">Import Process Checklist</field>
+        <field name="model">import.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">import_checklist.report_import_checklist_document</field>
+        <field name="print_report_name">'Import Checklist - %s' % (object.IC_reference)</field>
+        <field name="binding_model_id" ref="model_import_checklist"/>
+        <field name="binding_type">report</field>
+    </record-->
+</odoo>

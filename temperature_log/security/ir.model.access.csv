@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_temperature_log_user,temperature.log.user,model_temperature_log,base.group_user,1,1,1,1
+access_temperature_log_line_user,temperature.log.line.user,model_temperature_log_line,base.group_user,1,1,1,1
